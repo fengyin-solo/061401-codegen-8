@@ -4,11 +4,39 @@ import StatusPanel from '@/components/StatusPanel.vue'
 import ActionButtons from '@/components/ActionButtons.vue'
 import EventLog from '@/components/EventLog.vue'
 import GameOverModal from '@/components/GameOverModal.vue'
+import CraftingPanel from '@/components/CraftingPanel.vue'
+import InventoryPanel from '@/components/InventoryPanel.vue'
 import { useGame } from '@/composables/useGame'
 
-const { state, highScore, canPerformAction, gatherWood, gatherStone, hunt, drink, restart } = useGame()
+const {
+  state,
+  highScore,
+  recipes,
+  canPerformAction,
+  canCraft,
+  gatherWood,
+  gatherStone,
+  hunt,
+  drink,
+  craftTool,
+  equipTool,
+  unequipTool,
+  restart,
+} = useGame()
 
 const isNewRecord = computed(() => state.value.turn >= highScore.value && state.value.turn > 0)
+
+function handleCraft(recipeId: string) {
+  craftTool(recipeId)
+}
+
+function handleEquip(toolId: string) {
+  equipTool(toolId)
+}
+
+function handleUnequip() {
+  unequipTool()
+}
 </script>
 
 <template>
@@ -37,7 +65,7 @@ const isNewRecord = computed(() => state.value.turn >= highScore.value && state.
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
         <div class="space-y-6">
           <StatusPanel
             :health="state.health"
@@ -46,9 +74,16 @@ const isNewRecord = computed(() => state.value.turn >= highScore.value && state.
             :wood="state.wood"
             :stone="state.stone"
           />
+          <InventoryPanel
+            :inventory="state.inventory"
+            :equipped-tool-id="state.equippedToolId"
+            :disabled="state.isGameOver"
+            @equip="handleEquip"
+            @unequip="handleUnequip"
+          />
         </div>
 
-        <div>
+        <div class="space-y-6">
           <ActionButtons
             :can-gather-wood="canPerformAction('gatherWood')"
             :can-gather-stone="canPerformAction('gatherStone')"
@@ -60,9 +95,16 @@ const isNewRecord = computed(() => state.value.turn >= highScore.value && state.
             @hunt="hunt"
             @drink="drink"
           />
+          <CraftingPanel
+            :recipes="recipes"
+            :wood="state.wood"
+            :stone="state.stone"
+            :disabled="state.isGameOver"
+            @craft="handleCraft"
+          />
         </div>
 
-        <div>
+        <div class="xl:col-span-2">
           <EventLog :logs="state.logs" />
         </div>
       </div>

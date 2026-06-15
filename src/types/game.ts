@@ -7,6 +7,44 @@ export interface GameState {
   turn: number
   isGameOver: boolean
   logs: LogEntry[]
+  inventory: Tool[]
+  equippedToolId: string | null
+}
+
+export type ToolType = 'axe' | 'waterBottle' | 'pickaxe' | 'bow'
+
+export interface Tool {
+  id: string
+  type: ToolType
+  name: string
+  description: string
+  maxDurability: number
+  currentDurability: number
+  icon: string
+  effects: ToolEffects
+}
+
+export interface ToolEffects {
+  gatherWoodBonus?: number
+  gatherStoneBonus?: number
+  huntBonus?: number
+  drinkBonus?: number
+  healthCostReduction?: number
+  hungerCostReduction?: number
+  thirstCostReduction?: number
+  woodCostReduction?: number
+}
+
+export interface CraftingRecipe {
+  id: string
+  toolType: ToolType
+  name: string
+  description: string
+  icon: string
+  woodCost: number
+  stoneCost: number
+  maxDurability: number
+  effects: ToolEffects
 }
 
 export interface LogEntry {

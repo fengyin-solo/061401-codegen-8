@@ -1,0 +1,65 @@
+import type { CraftingRecipe } from '@/types/game'
+
+export const craftingRecipes: CraftingRecipe[] = [
+  {
+    id: 'axe',
+    toolType: 'axe',
+    name: '石斧',
+    description: '采集木头更快，减少体力消耗',
+    icon: '🪓',
+    woodCost: 15,
+    stoneCost: 10,
+    maxDurability: 10,
+    effects: {
+      gatherWoodBonus: 8,
+      healthCostReduction: 3,
+      hungerCostReduction: 2,
+    },
+  },
+  {
+    id: 'waterBottle',
+    toolType: 'waterBottle',
+    name: '水壶',
+    description: '喝水效果更好，减少木材消耗',
+    icon: '🫙',
+    woodCost: 10,
+    stoneCost: 8,
+    maxDurability: 12,
+    effects: {
+      drinkBonus: 10,
+      woodCostReduction: 2,
+    },
+  },
+  {
+    id: 'pickaxe',
+    toolType: 'pickaxe',
+    name: '石镐',
+    description: '采集石头更快，减少体力消耗',
+    icon: '⛏️',
+    woodCost: 12,
+    stoneCost: 15,
+    maxDurability: 10,
+    effects: {
+      gatherStoneBonus: 6,
+      healthCostReduction: 5,
+      hungerCostReduction: 3,
+      thirstCostReduction: 2,
+    },
+  },
+  {
+    id: 'bow',
+    toolType: 'bow',
+    name: '弓箭',
+    description: '打猎收获更多，减少消耗',
+    icon: '🏹',
+    woodCost: 20,
+    stoneCost: 5,
+    maxDurability: 8,
+    effects: {
+      huntBonus: 10,
+      healthCostReduction: 5,
+      hungerCostReduction: 5,
+      woodCostReduction: 3,
+    },
+  },
+]
